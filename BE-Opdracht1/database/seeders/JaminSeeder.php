@@ -46,18 +46,28 @@ class JaminSeeder extends Seeder
             ['MagazijnId' => 13, 'ProductId' => 13, 'VerpakkingsEenheidInKilogram' => 5, 'AantalAanwezig' => 20, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
         ]);
 
+        DB::table('contacten')->upsert([
+            ['ContactId' => 1, 'Straat' => 'Van Gilslaan', 'Huisnummer' => '34', 'Postcode' => '1045CB', 'Stad' => 'Hilvarenbeek', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ContactId' => 2, 'Straat' => 'Den Dolderpad', 'Huisnummer' => '2', 'Postcode' => '1067RC', 'Stad' => 'Utrecht', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ContactId' => 3, 'Straat' => 'Fredo Raalteweg', 'Huisnummer' => '257', 'Postcode' => '1236OP', 'Stad' => 'Nijmegen', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ContactId' => 4, 'Straat' => 'Bertrand Russellhof', 'Huisnummer' => '21', 'Postcode' => '2034AP', 'Stad' => 'Den Haag', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ContactId' => 5, 'Straat' => 'Leon van Bonstraat', 'Huisnummer' => '213', 'Postcode' => '145XC', 'Stad' => 'Lunteren', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ContactId' => 6, 'Straat' => 'Bea van Lingenlaan', 'Huisnummer' => '234', 'Postcode' => '2197FG', 'Stad' => 'Sint Pancras', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+        ], ['ContactId'], ['Straat', 'Huisnummer', 'Postcode', 'Stad', 'IsActief', 'Opmerking']);
+
         DB::table('leveranciers')->upsert([
-            ['LeverancierId' => 1, 'Naam' => 'Venco', 'ContactPersoon' => 'Bert van Linge', 'LeverancierNummer' => 'L1029384719', 'Mobiel' => '06-28493827', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['LeverancierId' => 2, 'Naam' => 'Astra Sweets', 'ContactPersoon' => 'Jasper del Monte', 'LeverancierNummer' => 'L1029284315', 'Mobiel' => '06-39398734', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['LeverancierId' => 3, 'Naam' => 'Haribo', 'ContactPersoon' => 'Sven Stalman', 'LeverancierNummer' => 'L1029324748', 'Mobiel' => '06-24383291', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['LeverancierId' => 4, 'Naam' => 'Basset', 'ContactPersoon' => 'Joyce Stelterberg', 'LeverancierNummer' => 'L1023845773', 'Mobiel' => '06-48293823', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['LeverancierId' => 5, 'Naam' => 'De Bron', 'ContactPersoon' => 'Remco Veenstra', 'LeverancierNummer' => 'L1023857736', 'Mobiel' => '06-34291234', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['LeverancierId' => 6, 'Naam' => 'Quality Street', 'ContactPersoon' => 'Johan Nooij', 'LeverancierNummer' => 'L1029234586', 'Mobiel' => '06-23458456', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['LeverancierId' => 1, 'Naam' => 'Venco', 'ContactPersoon' => 'Bert van Linge', 'LeverancierNummer' => 'L1029384719', 'Mobiel' => '06-28493827', 'ContactId' => 1, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['LeverancierId' => 2, 'Naam' => 'Astra Sweets', 'ContactPersoon' => 'Jasper del Monte', 'LeverancierNummer' => 'L1029284315', 'Mobiel' => '06-39398734', 'ContactId' => 2, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['LeverancierId' => 3, 'Naam' => 'Haribo', 'ContactPersoon' => 'Sven Stalman', 'LeverancierNummer' => 'L1029324748', 'Mobiel' => '06-24383291', 'ContactId' => 3, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['LeverancierId' => 4, 'Naam' => 'Basset', 'ContactPersoon' => 'Joyce Stelterberg', 'LeverancierNummer' => 'L1023845773', 'Mobiel' => '06-48293823', 'ContactId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['LeverancierId' => 5, 'Naam' => 'De Bron', 'ContactPersoon' => 'Remco Veenstra', 'LeverancierNummer' => 'L1023857736', 'Mobiel' => '06-34291234', 'ContactId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['LeverancierId' => 6, 'Naam' => 'Quality Street', 'ContactPersoon' => 'Johan Nooij', 'LeverancierNummer' => 'L1029234586', 'Mobiel' => '06-23458456', 'ContactId' => 6, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
         ], ['LeverancierId'], [
             'Naam',
             'ContactPersoon',
             'LeverancierNummer',
             'Mobiel',
+            'ContactId',
             'IsActief',
             'Opmerking',
         ]);

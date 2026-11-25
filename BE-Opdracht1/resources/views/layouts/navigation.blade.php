@@ -20,8 +20,11 @@
                         <x-nav-link :href="route('magazijn.index')" :active="request()->routeIs('magazijn.index')">
                             Overzicht Magazijn Jamin
                         </x-nav-link>
-                        <x-nav-link :href="route('leveranciers.index')" :active="request()->routeIs('leveranciers.*')">
+                        <x-nav-link :href="route('leveranciers.index')" :active="request()->routeIs('leveranciers.index')">
                             Overzicht Leveranciers
+                        </x-nav-link>
+                        <x-nav-link :href="route('leveranciers.wijzigen.index')" :active="request()->routeIs('leveranciers.wijzigen.*', 'leveranciers.show', 'leveranciers.edit', 'leveranciers.update')">
+                            Wijzigen Leveranciers
                         </x-nav-link>
                     @endif
                     @if (Auth::user()->hasRole(\App\Enums\UserRole::Beheerder))
@@ -89,8 +92,11 @@
                 <x-responsive-nav-link :href="route('magazijn.index')" :active="request()->routeIs('magazijn.index')">
                     Overzicht Magazijn Jamin
                 </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('leveranciers.index')" :active="request()->routeIs('leveranciers.*')">
+                <x-responsive-nav-link :href="route('leveranciers.index')" :active="request()->routeIs('leveranciers.index')">
                     Overzicht Leveranciers
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('leveranciers.wijzigen.index')" :active="request()->routeIs('leveranciers.wijzigen.*', 'leveranciers.show', 'leveranciers.edit', 'leveranciers.update')">
+                    Wijzigen Leveranciers
                 </x-responsive-nav-link>
             @endif
             @if (Auth::user()->hasRole(\App\Enums\UserRole::Beheerder))

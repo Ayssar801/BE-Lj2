@@ -36,16 +36,14 @@
                         <tbody>
                             @forelse ($producten as $product)
                                 <tr class="hover:bg-gray-50">
-                                    <td class="border border-gray-300 px-4 py-3 text-center">{{ $product->Naam }}</td>
-                                    <td class="border border-gray-300 px-4 py-3 text-center">{{ $product->AantalAanwezig ?? 'Geen voorraad' }}</td>
-                                    <td class="border border-gray-300 px-4 py-3 text-center">{{ $product->VerpakkingsEenheidInKilogram ?? 'Onbekend' }} kg</td>
+                                    <td class="border border-gray-300 px-4 py-3 text-center">{{ $product['Naam'] }}</td>
+                                    <td class="border border-gray-300 px-4 py-3 text-center">{{ $product['AantalAanwezig'] }}</td>
+                                    <td class="border border-gray-300 px-4 py-3 text-center">{{ $product['Verpakkingseenheid'] }}</td>
+                                    <td class="border border-gray-300 px-4 py-3 text-center">{{ $product['LaatsteLevering'] }}</td>
                                     <td class="border border-gray-300 px-4 py-3 text-center">
-                                        {{ $product->LaatsteLevering ? \Carbon\Carbon::parse($product->LaatsteLevering)->format('d-m-Y') : 'Geen levering bekend' }}
-                                    </td>
-                                    <td class="border border-gray-300 px-4 py-3 text-center">
-                                        <a href="{{ route('leveranciers.levering.create', [$leverancier->LeverancierId, $product->ProductId]) }}"
-                                           title="Nieuwe levering van {{ $product->Naam }}"
-                                           aria-label="Nieuwe levering van {{ $product->Naam }}"
+                                        <a href="{{ route('leveranciers.levering.create', [$leverancier->LeverancierId, $product['ProductId']]) }}"
+                                           title="Nieuwe levering van {{ $product['Naam'] }}"
+                                           aria-label="Nieuwe levering van {{ $product['Naam'] }}"
                                            class="inline-flex items-center justify-center px-2 py-1 text-xl font-bold text-black hover:text-gray-700">
                                             +
                                         </a>

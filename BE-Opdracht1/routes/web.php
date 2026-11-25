@@ -23,11 +23,27 @@ Route::get('/magazijn', [MagazijnController::class, 'index'])
 Route::middleware(['auth', 'role:beheerder,magazijnmedewerker'])->group(function () {
     Route::get('/leveranciers', [LeverancierController::class, 'index'])
         ->name('leveranciers.index');
+    Route::get('/leveranciers/wijzigen', [LeverancierController::class, 'wijzigenIndex'])
+        ->name('leveranciers.wijzigen.index');
+    Route::get('/leveranciers/{leverancierId}', [LeverancierController::class, 'show'])
+        ->whereNumber('leverancierId')
+        ->name('leveranciers.show');
+    Route::get('/leveranciers/{leverancierId}/wijzigen', [LeverancierController::class, 'edit'])
+        ->whereNumber('leverancierId')
+        ->name('leveranciers.edit');
+    Route::patch('/leveranciers/{leverancierId}', [LeverancierController::class, 'update'])
+        ->whereNumber('leverancierId')
+        ->name('leveranciers.update');
     Route::get('/leveranciers/{leverancierId}/producten', [LeverancierController::class, 'producten'])
+        ->whereNumber('leverancierId')
         ->name('leveranciers.producten');
     Route::get('/leveranciers/{leverancierId}/producten/{productId}/levering', [LeverancierController::class, 'createLevering'])
+        ->whereNumber('leverancierId')
+        ->whereNumber('productId')
         ->name('leveranciers.levering.create');
     Route::post('/leveranciers/{leverancierId}/producten/{productId}/levering', [LeverancierController::class, 'storeLevering'])
+        ->whereNumber('leverancierId')
+        ->whereNumber('productId')
         ->name('leveranciers.levering.store');
 });
 

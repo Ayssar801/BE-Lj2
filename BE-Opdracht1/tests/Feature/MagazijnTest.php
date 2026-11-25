@@ -25,6 +25,7 @@ class MagazijnTest extends TestCase
         $response->assertSee('Overzicht Magazijn Jamin');
         $response->assertSee('Mintnopjes');
         $response->assertSee('8719587231278');
+        $response->assertDontSee('page=2');
     }
 
     public function test_user_story_01_scenario_01_levering_info_mintnopjes()

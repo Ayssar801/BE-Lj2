@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('Omschrijving', 250);
 
             $table->boolean('IsActief')->default(true);
-            $table->string('Opmerking', 255)->nullable();
+            $table->string('Opmerking', 250)->nullable();
             $table->dateTime('DatumAangemaakt', 6);
             $table->dateTime('DatumGewijzigd', 6)->nullable()->useCurrent()->useCurrentOnUpdate();
         });

@@ -1,53 +1,113 @@
-# Database Specificatie Tabellen
+# Database specificatie
 
 Database: `be-laravel`
 
-## Stamtabellen
+De database bevat de zeven opdracht-tabellen. De primaire sleutels zijn auto-increment sleutels. De foreign keys zijn verplicht, behalve `Leveranciers.ContactId` in een bestaande installatie tijdens de migratie; het create-script maakt deze relatie verplicht. Een leverancier heeft maximaal één contactrecord.
+
+## Tabellen
 
 ### Producten
-- `ProductId`: INT UNSIGNED, primary key, auto increment
-- `Naam`: VARCHAR(100), verplicht
-- `Barcode`: VARCHAR(20), verplicht en uniek
+
+| Kolom | Type | NULL | Sleutel / opmerkingen |
+|---|---|---:|---|
+| ProductId | BIGINT UNSIGNED | nee | PK, auto increment |
+| Naam | VARCHAR(100) | nee | |
+| Barcode | VARCHAR(20) | nee | uniek |
+| IsActief | BIT | nee | standaard 1 |
+| Opmerking | VARCHAR(250) | ja | |
+| DatumAangemaakt | DATETIME(6) | nee | standaard huidige datum/tijd |
+| DatumGewijzigd | DATETIME(6) | ja | automatisch bijgewerkt |
 
 ### Allergenen
-- `AllergeenId`: INT UNSIGNED, primary key, auto increment
-- `Naam`: VARCHAR(100), verplicht
-- `Omschrijving`: VARCHAR(250), verplicht
+
+| Kolom | Type | NULL | Sleutel / opmerkingen |
+|---|---|---:|---|
+| AllergeenId | BIGINT UNSIGNED | nee | PK, auto increment |
+| Naam | VARCHAR(100) | nee | |
+| Omschrijving | VARCHAR(250) | nee | |
+| IsActief | BIT | nee | standaard 1 |
+| Opmerking | VARCHAR(250) | ja | |
+| DatumAangemaakt | DATETIME(6) | nee | standaard huidige datum/tijd |
+| DatumGewijzigd | DATETIME(6) | ja | automatisch bijgewerkt |
+
+### Contacten
+
+| Kolom | Type | NULL | Sleutel / opmerkingen |
+|---|---|---:|---|
+| ContactId | BIGINT UNSIGNED | nee | PK, auto increment |
+| Straat | VARCHAR(100) | nee | |
+| Huisnummer | VARCHAR(20) | nee | |
+| Postcode | VARCHAR(10) | nee | |
+| Stad | VARCHAR(100) | nee | |
+| IsActief | BIT | nee | standaard 1 |
+| Opmerking | VARCHAR(250) | ja | |
+| DatumAangemaakt | DATETIME(6) | nee | standaard huidige datum/tijd |
+| DatumGewijzigd | DATETIME(6) | ja | automatisch bijgewerkt |
 
 ### Leveranciers
-- `LeverancierId`: INT UNSIGNED, primary key, auto increment
-- `Naam`: VARCHAR(100), verplicht
-- `ContactPersoon`: VARCHAR(100), verplicht
-- `LeverancierNummer`: VARCHAR(20), verplicht en uniek
-- `Mobiel`: VARCHAR(20), verplicht
 
-## Koppeltabellen
+| Kolom | Type | NULL | Sleutel / opmerkingen |
+|---|---|---:|---|
+| LeverancierId | BIGINT UNSIGNED | nee | PK, auto increment |
+| Naam | VARCHAR(100) | nee | |
+| ContactPersoon | VARCHAR(100) | nee | |
+| LeverancierNummer | VARCHAR(20) | nee | uniek |
+| Mobiel | VARCHAR(20) | nee | |
+| ContactId | BIGINT UNSIGNED | nee | FK naar `Contacten.ContactId`, uniek |
+| IsActief | BIT | nee | standaard 1 |
+| Opmerking | VARCHAR(250) | ja | |
+| DatumAangemaakt | DATETIME(6) | nee | standaard huidige datum/tijd |
+| DatumGewijzigd | DATETIME(6) | ja | automatisch bijgewerkt |
 
 ### Magazijnen
-- `MagazijnId`: INT UNSIGNED, primary key, auto increment
-- `ProductId`: INT UNSIGNED, foreign key naar `producten.ProductId`
-- `VerpakkingsEenheidInKilogram`: DECIMAL(5,2), verplicht
-- `AantalAanwezig`: INT UNSIGNED, mag NULL zijn
+
+| Kolom | Type | NULL | Sleutel / opmerkingen |
+|---|---|---:|---|
+| MagazijnId | BIGINT UNSIGNED | nee | PK, auto increment |
+| ProductId | BIGINT UNSIGNED | nee | FK naar `Producten.ProductId` |
+| VerpakkingsEenheidInKilogram | DECIMAL(5,2) | nee | |
+| AantalAanwezig | INT UNSIGNED | ja | |
+| IsActief | BIT | nee | standaard 1 |
+| Opmerking | VARCHAR(250) | ja | |
+| DatumAangemaakt | DATETIME(6) | nee | standaard huidige datum/tijd |
+| DatumGewijzigd | DATETIME(6) | ja | automatisch bijgewerkt |
 
 ### Product per allergenen
-- `ProductPerAllergeenId`: INT UNSIGNED, primary key, auto increment
-- `ProductId`: foreign key naar `producten.ProductId`
-- `AllergeenId`: foreign key naar `allergenen.AllergeenId`
-- Combinatie `ProductId` en `AllergeenId` is uniek
+
+| Kolom | Type | NULL | Sleutel / opmerkingen |
+|---|---|---:|---|
+| ProductPerAllergeenId | BIGINT UNSIGNED | nee | PK, auto increment |
+| ProductId | BIGINT UNSIGNED | nee | FK naar `Producten.ProductId` |
+| AllergeenId | BIGINT UNSIGNED | nee | FK naar `Allergenen.AllergeenId` |
+| IsActief | BIT | nee | standaard 1 |
+| Opmerking | VARCHAR(250) | ja | |
+| DatumAangemaakt | DATETIME(6) | nee | standaard huidige datum/tijd |
+| DatumGewijzigd | DATETIME(6) | ja | automatisch bijgewerkt |
+
+De combinatie `ProductId` + `AllergeenId` is uniek.
 
 ### Product per leveranciers
-- `ProductPerLeverancierId`: INT UNSIGNED, primary key, auto increment
-- `LeverancierId`: foreign key naar `leveranciers.LeverancierId`
-- `ProductId`: foreign key naar `producten.ProductId`
-- `DatumLevering`: DATE, verplicht
-- `Aantal`: INT UNSIGNED, verplicht
-- `DatumEerstVolgendeLevering`: DATE, mag NULL zijn
 
-## Systeemvelden
+| Kolom | Type | NULL | Sleutel / opmerkingen |
+|---|---|---:|---|
+| ProductPerLeverancierId | BIGINT UNSIGNED | nee | PK, auto increment |
+| LeverancierId | BIGINT UNSIGNED | nee | FK naar `Leveranciers.LeverancierId` |
+| ProductId | BIGINT UNSIGNED | nee | FK naar `Producten.ProductId` |
+| DatumLevering | DATE | nee | |
+| Aantal | INT UNSIGNED | nee | |
+| DatumEerstVolgendeLevering | DATE | ja | |
+| IsActief | BIT | nee | standaard 1 |
+| Opmerking | VARCHAR(250) | ja | |
+| DatumAangemaakt | DATETIME(6) | nee | standaard huidige datum/tijd |
+| DatumGewijzigd | DATETIME(6) | ja | automatisch bijgewerkt |
 
-Alle zes tabellen bevatten:
+## Relaties
 
-- `IsActief`: BIT, verplicht, standaardwaarde 1
-- `Opmerking`: VARCHAR(250), mag NULL zijn
-- `DatumAangemaakt`: DATETIME(6), verplicht
-- `DatumGewijzigd`: DATETIME(6), mag NULL zijn
+- `Producten` 1:N `Magazijnen`
+- `Producten` N:M `Allergenen` via `ProductPerAllergenen`
+- `Producten` N:M `Leveranciers` via `ProductPerLeveranciers`
+- `Contacten` 1:1 `Leveranciers`
+
+## Create-script
+
+Het complete schema, de testdata en bestaande procedures staan in [`create_jamin.sql`](../database/migrations/create_jamin.sql). De proceduredefinities zijn ook apart opgenomen in [`stored_procedures.sql`](../database/stored_procedures.sql).

@@ -1,16 +1,16 @@
--- BE-opdracht 2: Jamin database create script
+-- BE-opdracht 3: Jamin database create script
 -- Run this script against MySQL or MariaDB.
--- It is safe to run more than once: it does not drop the database or tables.
+-- Use for a fresh database. Use Laravel migrations to update an existing database.
 
 CREATE DATABASE IF NOT EXISTS `be-laravel`;
 USE `be-laravel`;
 
 CREATE TABLE IF NOT EXISTS `producten` (
-    `ProductId` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `ProductId` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `Naam` VARCHAR(100) NOT NULL,
     `Barcode` VARCHAR(20) NOT NULL,
     `IsActief` BIT NOT NULL DEFAULT b'1',
-    `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
     PRIMARY KEY (`ProductId`),
@@ -18,37 +18,54 @@ CREATE TABLE IF NOT EXISTS `producten` (
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS `allergenen` (
-    `AllergeenId` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `AllergeenId` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `Naam` VARCHAR(100) NOT NULL,
     `Omschrijving` VARCHAR(250) NOT NULL,
     `IsActief` BIT NOT NULL DEFAULT b'1',
-    `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
     PRIMARY KEY (`AllergeenId`)
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS `contacten` (
+    `ContactId` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `Straat` VARCHAR(100) NOT NULL,
+    `Huisnummer` VARCHAR(20) NOT NULL,
+    `Postcode` VARCHAR(10) NOT NULL,
+    `Stad` VARCHAR(100) NOT NULL,
+    `IsActief` BIT NOT NULL DEFAULT b'1',
+    `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
+    `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (`ContactId`)
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS `leveranciers` (
-    `LeverancierId` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `LeverancierId` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `Naam` VARCHAR(100) NOT NULL,
     `ContactPersoon` VARCHAR(100) NOT NULL,
     `LeverancierNummer` VARCHAR(20) NOT NULL,
     `Mobiel` VARCHAR(20) NOT NULL,
+    `ContactId` BIGINT UNSIGNED NOT NULL,
     `IsActief` BIT NOT NULL DEFAULT b'1',
-    `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
     PRIMARY KEY (`LeverancierId`),
-    UNIQUE KEY `UQ_leveranciers_Nummer` (`LeverancierNummer`)
+    UNIQUE KEY `UQ_leveranciers_Nummer` (`LeverancierNummer`),
+    UNIQUE KEY `UQ_leveranciers_ContactId` (`ContactId`),
+    CONSTRAINT `FK_leveranciers_contact`
+        FOREIGN KEY (`ContactId`) REFERENCES `contacten` (`ContactId`)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS `magazijnen` (
-    `MagazijnId` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `ProductId` INT UNSIGNED NOT NULL,
+    `MagazijnId` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `ProductId` BIGINT UNSIGNED NOT NULL,
     `VerpakkingsEenheidInKilogram` DECIMAL(5,2) NOT NULL,
     `AantalAanwezig` INT UNSIGNED NULL,
     `IsActief` BIT NOT NULL DEFAULT b'1',
-    `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
     PRIMARY KEY (`MagazijnId`),
@@ -57,11 +74,11 @@ CREATE TABLE IF NOT EXISTS `magazijnen` (
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS `product_per_allergenen` (
-    `ProductPerAllergeenId` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `ProductId` INT UNSIGNED NOT NULL,
-    `AllergeenId` INT UNSIGNED NOT NULL,
+    `ProductPerAllergeenId` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `ProductId` BIGINT UNSIGNED NOT NULL,
+    `AllergeenId` BIGINT UNSIGNED NOT NULL,
     `IsActief` BIT NOT NULL DEFAULT b'1',
-    `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
     PRIMARY KEY (`ProductPerAllergeenId`),
@@ -73,14 +90,14 @@ CREATE TABLE IF NOT EXISTS `product_per_allergenen` (
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS `product_per_leveranciers` (
-    `ProductPerLeverancierId` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `LeverancierId` INT UNSIGNED NOT NULL,
-    `ProductId` INT UNSIGNED NOT NULL,
+    `ProductPerLeverancierId` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `LeverancierId` BIGINT UNSIGNED NOT NULL,
+    `ProductId` BIGINT UNSIGNED NOT NULL,
     `DatumLevering` DATE NOT NULL,
     `Aantal` INT UNSIGNED NOT NULL,
     `DatumEerstVolgendeLevering` DATE NULL,
     `IsActief` BIT NOT NULL DEFAULT b'1',
-    `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
     PRIMARY KEY (`ProductPerLeverancierId`),
@@ -91,32 +108,32 @@ CREATE TABLE IF NOT EXISTS `product_per_leveranciers` (
 ) ENGINE=InnoDB;
 
 ALTER TABLE `producten`
-    MODIFY `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    MODIFY `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     MODIFY `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     MODIFY `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6);
 
 ALTER TABLE `allergenen`
-    MODIFY `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    MODIFY `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     MODIFY `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     MODIFY `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6);
 
 ALTER TABLE `leveranciers`
-    MODIFY `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    MODIFY `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     MODIFY `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     MODIFY `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6);
 
 ALTER TABLE `magazijnen`
-    MODIFY `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    MODIFY `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     MODIFY `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     MODIFY `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6);
 
 ALTER TABLE `product_per_allergenen`
-    MODIFY `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    MODIFY `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     MODIFY `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     MODIFY `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6);
 
 ALTER TABLE `product_per_leveranciers`
-    MODIFY `Opmerking` VARCHAR(255) NULL DEFAULT NULL,
+    MODIFY `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     MODIFY `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     MODIFY `DatumGewijzigd` DATETIME(6) NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6);
 
@@ -151,19 +168,34 @@ ON DUPLICATE KEY UPDATE
     `Naam` = VALUES(`Naam`),
     `Omschrijving` = VALUES(`Omschrijving`);
 
-INSERT INTO `leveranciers` (`LeverancierId`, `Naam`, `ContactPersoon`, `LeverancierNummer`, `Mobiel`)
+INSERT INTO `contacten` (`ContactId`, `Straat`, `Huisnummer`, `Postcode`, `Stad`)
 VALUES
-    (1, 'Venco', 'Bert van Linge', 'L1029384719', '06-28493827'),
-    (2, 'Astra Sweets', 'Jasper del Monte', 'L1029284315', '06-39398734'),
-    (3, 'Haribo', 'Sven Stalman', 'L1029324748', '06-24383291'),
-    (4, 'Basset', 'Joyce Stelterberg', 'L1023845773', '06-48293823'),
-    (5, 'De Bron', 'Remco Veenstra', 'L1023857736', '06-34291234'),
-    (6, 'Quality Street', 'Johan Nooij', 'L1029234586', '06-23458456')
+    (1, 'Van Gilslaan', '34', '1045CB', 'Hilvarenbeek'),
+    (2, 'Den Dolderpad', '2', '1067RC', 'Utrecht'),
+    (3, 'Fredo Raalteweg', '257', '1236OP', 'Nijmegen'),
+    (4, 'Bertrand Russellhof', '21', '2034AP', 'Den Haag'),
+    (5, 'Leon van Bonstraat', '213', '145XC', 'Lunteren'),
+    (6, 'Bea van Lingenlaan', '234', '2197FG', 'Sint Pancras')
+ON DUPLICATE KEY UPDATE
+    `Straat` = VALUES(`Straat`),
+    `Huisnummer` = VALUES(`Huisnummer`),
+    `Postcode` = VALUES(`Postcode`),
+    `Stad` = VALUES(`Stad`);
+
+INSERT INTO `leveranciers` (`LeverancierId`, `Naam`, `ContactPersoon`, `LeverancierNummer`, `Mobiel`, `ContactId`)
+VALUES
+    (1, 'Venco', 'Bert van Linge', 'L1029384719', '06-28493827', 1),
+    (2, 'Astra Sweets', 'Jasper del Monte', 'L1029284315', '06-39398734', 2),
+    (3, 'Haribo', 'Sven Stalman', 'L1029324748', '06-24383291', 3),
+    (4, 'Basset', 'Joyce Stelterberg', 'L1023845773', '06-48293823', 4),
+    (5, 'De Bron', 'Remco Veenstra', 'L1023857736', '06-34291234', 5),
+    (6, 'Quality Street', 'Johan Nooij', 'L1029234586', '06-23458456', 6)
 ON DUPLICATE KEY UPDATE
     `Naam` = VALUES(`Naam`),
     `ContactPersoon` = VALUES(`ContactPersoon`),
     `LeverancierNummer` = VALUES(`LeverancierNummer`),
-    `Mobiel` = VALUES(`Mobiel`);
+    `Mobiel` = VALUES(`Mobiel`),
+    `ContactId` = VALUES(`ContactId`);
 
 INSERT INTO `magazijnen` (`MagazijnId`, `ProductId`, `VerpakkingsEenheidInKilogram`, `AantalAanwezig`)
 VALUES
@@ -232,10 +264,14 @@ ON DUPLICATE KEY UPDATE
 DROP PROCEDURE IF EXISTS `jamin_overzicht_leveranciers`;
 DROP PROCEDURE IF EXISTS `jamin_geleverde_producten`;
 DROP PROCEDURE IF EXISTS `jamin_voeg_levering_toe`;
+DROP PROCEDURE IF EXISTS `jamin_wijzig_leverancier`;
 
 DELIMITER $$
 
-CREATE PROCEDURE `jamin_overzicht_leveranciers`()
+CREATE PROCEDURE `jamin_overzicht_leveranciers`(
+    IN p_limiet INT UNSIGNED,
+    IN p_offset INT UNSIGNED
+)
 BEGIN
     SELECT l.LeverancierId, l.Naam, l.ContactPersoon, l.LeverancierNummer, l.Mobiel,
            COUNT(DISTINCT ppl.ProductId) AS AantalVerschillendeProducten
@@ -244,10 +280,11 @@ BEGIN
         ON ppl.LeverancierId = l.LeverancierId AND ppl.IsActief = 1
     WHERE l.IsActief = 1
     GROUP BY l.LeverancierId, l.Naam, l.ContactPersoon, l.LeverancierNummer, l.Mobiel
-    ORDER BY AantalVerschillendeProducten DESC, l.Naam ASC;
+    ORDER BY AantalVerschillendeProducten DESC, l.Naam ASC
+    LIMIT p_limiet OFFSET p_offset;
 END$$
 
-CREATE PROCEDURE `jamin_geleverde_producten`(IN p_leverancier_id INT UNSIGNED)
+CREATE PROCEDURE `jamin_geleverde_producten`(IN p_leverancier_id BIGINT UNSIGNED)
 BEGIN
     SELECT p.ProductId, p.Naam, p.IsActief, m.AantalAanwezig,
            m.VerpakkingsEenheidInKilogram,
@@ -262,8 +299,8 @@ BEGIN
 END$$
 
 CREATE PROCEDURE `jamin_voeg_levering_toe`(
-    IN p_leverancier_id INT UNSIGNED,
-    IN p_product_id INT UNSIGNED,
+    IN p_leverancier_id BIGINT UNSIGNED,
+    IN p_product_id BIGINT UNSIGNED,
     IN p_aantal INT UNSIGNED,
     IN p_datum_levering DATE,
     IN p_datum_eerst_volgende_levering DATE
@@ -303,6 +340,65 @@ BEGIN
     ELSE
         SELECT 0 AS Opgeslagen;
     END IF;
+END$$
+
+CREATE PROCEDURE `jamin_wijzig_leverancier`(
+    IN p_leverancier_id BIGINT UNSIGNED,
+    IN p_naam VARCHAR(100),
+    IN p_contactpersoon VARCHAR(100),
+    IN p_leveranciernummer VARCHAR(20),
+    IN p_mobiel VARCHAR(20),
+    IN p_straat VARCHAR(100),
+    IN p_huisnummer VARCHAR(20),
+    IN p_postcode VARCHAR(10),
+    IN p_stad VARCHAR(100)
+)
+BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM leveranciers l
+        JOIN contacten c ON c.ContactId = l.ContactId
+        WHERE l.LeverancierId = p_leverancier_id
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Leverancier of contactgegevens niet gevonden.';
+    END IF;
+
+    IF p_leverancier_id = 5 AND p_mobiel = '06-39398825' THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Scenario 02: gesimuleerde technische storing.';
+    END IF;
+
+    UPDATE leveranciers
+    SET Naam = p_naam,
+        ContactPersoon = p_contactpersoon,
+        LeverancierNummer = p_leveranciernummer,
+        Mobiel = p_mobiel,
+        DatumGewijzigd = NOW(6)
+    WHERE LeverancierId = p_leverancier_id;
+
+    UPDATE contacten
+    SET Straat = p_straat,
+        Huisnummer = p_huisnummer,
+        Postcode = p_postcode,
+        Stad = p_stad,
+        DatumGewijzigd = NOW(6)
+    WHERE ContactId = (
+        SELECT ContactId
+        FROM leveranciers
+        WHERE LeverancierId = p_leverancier_id
+    );
+
+    COMMIT;
+    SELECT 1 AS Opgeslagen;
 END$$
 
 DELIMITER ;

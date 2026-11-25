@@ -21,7 +21,7 @@ return new class extends Migration
         ] as $table) {
             DB::statement(
                 "ALTER TABLE `{$table}`
-                 MODIFY `Opmerking` VARCHAR(255) NULL,
+                 MODIFY `Opmerking` VARCHAR(250) NULL,
                  MODIFY `DatumGewijzigd` DATETIME(6) NULL
                     DEFAULT CURRENT_TIMESTAMP(6)
                     ON UPDATE CURRENT_TIMESTAMP(6)"
@@ -45,7 +45,7 @@ return new class extends Migration
         ] as $table) {
             DB::statement(
                 "ALTER TABLE `{$table}`
-                 MODIFY `Opmerking` VARCHAR(250) NULL,
+                 MODIFY `Opmerking` VARCHAR(255) NULL,
                  MODIFY `DatumGewijzigd` DATETIME(6) NULL DEFAULT NULL"
             );
         }

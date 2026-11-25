@@ -39,7 +39,6 @@
                         @endif
                     </tbody>
                 </table>
-
                 @if ($allergenen->isEmpty())
                     <script>
                         setTimeout(function () {
