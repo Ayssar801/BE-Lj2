@@ -11,9 +11,9 @@ use Illuminate\Validation\Rules\Password;
 
 class CreateAdminUser extends Command
 {
-    protected $signature = 'user:create-admin {name : Naam van de beheerder} {email : E-mailadres van de beheerder}';
+    protected $signature = 'user:create-admin {name : Naam van de manager} {email : E-mailadres van de manager}';
 
-    protected $description = 'Maak een beheerder-account aan met een lokaal ingevoerd wachtwoord';
+    protected $description = 'Maak een manager-account aan met een lokaal ingevoerd wachtwoord';
 
     public function handle(): int
     {
@@ -65,10 +65,10 @@ class CreateAdminUser extends Command
             'name' => $this->argument('name'),
             'email' => strtolower($this->argument('email')),
             'password' => Hash::make($password),
-            'role' => UserRole::Beheerder,
+            'role' => UserRole::Manager,
         ]);
 
-        $this->info("Beheerder-account aangemaakt voor {$user->email}.");
+        $this->info("Manager-account aangemaakt voor {$user->email}.");
 
         return self::SUCCESS;
     }

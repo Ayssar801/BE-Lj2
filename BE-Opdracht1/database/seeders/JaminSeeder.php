@@ -28,6 +28,7 @@ class JaminSeeder extends Seeder
             ['ProductId' => 11, 'Naam' => 'Drop Munten', 'Barcode' => '8719587322345', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
             ['ProductId' => 12, 'Naam' => 'Kruis Drop', 'Barcode' => '8719587322265', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
             ['ProductId' => 13, 'Naam' => 'Zoute Ruitjes', 'Barcode' => '8719587323256', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 14, 'Naam' => "Drop ninja's", 'Barcode' => '8719587323277', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
         ]);
 
         DB::table('magazijnen')->insertOrIgnore([
@@ -62,6 +63,7 @@ class JaminSeeder extends Seeder
             ['LeverancierId' => 4, 'Naam' => 'Basset', 'ContactPersoon' => 'Joyce Stelterberg', 'LeverancierNummer' => 'L1023845773', 'Mobiel' => '06-48293823', 'ContactId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
             ['LeverancierId' => 5, 'Naam' => 'De Bron', 'ContactPersoon' => 'Remco Veenstra', 'LeverancierNummer' => 'L1023857736', 'Mobiel' => '06-34291234', 'ContactId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
             ['LeverancierId' => 6, 'Naam' => 'Quality Street', 'ContactPersoon' => 'Johan Nooij', 'LeverancierNummer' => 'L1029234586', 'Mobiel' => '06-23458456', 'ContactId' => 6, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['LeverancierId' => 7, 'Naam' => 'Hom Ken Food', 'ContactPersoon' => 'Hom Ken', 'LeverancierNummer' => 'L1029234599', 'Mobiel' => '06-23458477', 'ContactId' => null, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
         ], ['LeverancierId'], [
             'Naam',
             'ContactPersoon',
@@ -92,6 +94,7 @@ class JaminSeeder extends Seeder
             ['ProductPerLeverancierId' => 15, 'LeverancierId' => 5, 'ProductId' => 11, 'DatumLevering' => '2024-11-19', 'Aantal' => 60, 'DatumEerstVolgendeLevering' => '2024-11-26', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
             ['ProductPerLeverancierId' => 16, 'LeverancierId' => 5, 'ProductId' => 12, 'DatumLevering' => '2024-11-11', 'Aantal' => 45, 'DatumEerstVolgendeLevering' => null, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
             ['ProductPerLeverancierId' => 17, 'LeverancierId' => 5, 'ProductId' => 13, 'DatumLevering' => '2024-11-12', 'Aantal' => 23, 'DatumEerstVolgendeLevering' => null, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductPerLeverancierId' => 18, 'LeverancierId' => 7, 'ProductId' => 14, 'DatumLevering' => '2024-11-14', 'Aantal' => 20, 'DatumEerstVolgendeLevering' => null, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
         ], ['ProductPerLeverancierId'], [
             'LeverancierId',
             'ProductId',
@@ -123,6 +126,7 @@ class JaminSeeder extends Seeder
             ['ProductPerAllergeenId' => 10, 'ProductId' => 13, 'AllergeenId' => 1, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
             ['ProductPerAllergeenId' => 11, 'ProductId' => 13, 'AllergeenId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
             ['ProductPerAllergeenId' => 12, 'ProductId' => 13, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductPerAllergeenId' => 13, 'ProductId' => 14, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
         ]);
     }
 }

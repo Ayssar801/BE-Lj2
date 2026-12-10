@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class RolesTest extends TestCase
@@ -31,22 +32,23 @@ class RolesTest extends TestCase
                 'role' => $role->value,
             ]);
 
-            auth()->logout();
+            $this->post(route('logout'))
+                ->assertRedirect('/');
         }
     }
 
-    public function test_registration_cannot_create_a_beheerder(): void
+    public function test_registration_cannot_create_a_manager(): void
     {
         $this->post(route('register'), [
-            'name' => 'Ongeautoriseerde Beheerder',
-            'email' => 'beheerder@example.com',
+            'name' => 'Ongeautoriseerde Manager',
+            'email' => 'manager-example@example.com',
             'password' => 'Password123!',
             'password_confirmation' => 'Password123!',
-            'role' => UserRole::Beheerder->value,
+            'role' => UserRole::Manager->value,
         ])->assertSessionHasErrors('role');
 
         $this->assertDatabaseMissing('users', [
-            'email' => 'beheerder@example.com',
+            'email' => 'manager-example@example.com',
         ]);
     }
 
@@ -57,7 +59,7 @@ class RolesTest extends TestCase
         $this->actingAs($user)->get(route('magazijn.index'))->assertOk();
         $this->actingAs($user)->get(route('users.index'))->assertForbidden();
         $this->actingAs($user)->patch(route('users.role.update', $user), [
-            'role' => UserRole::Beheerder->value,
+            'role' => UserRole::Manager->value,
         ])->assertForbidden();
     }
 
@@ -71,22 +73,22 @@ class RolesTest extends TestCase
         $this->actingAs($klant)->get(route('allergenen.show', 1))->assertForbidden();
     }
 
-    public function test_beheerder_can_change_a_users_role(): void
+    public function test_manager_can_change_a_users_role(): void
     {
-        $beheerder = User::factory()->create(['role' => UserRole::Beheerder]);
+        $manager = User::factory()->create(['role' => UserRole::Manager]);
         $medewerker = User::factory()->create();
 
-        $this->actingAs($beheerder)->get(route('users.index'))->assertOk();
+        $this->actingAs($manager)->get(route('users.index'))->assertOk();
 
-        $this->actingAs($beheerder)
+        $this->actingAs($manager)
             ->patch(route('users.role.update', $medewerker), [
-                'role' => UserRole::Beheerder->value,
+                'role' => UserRole::Manager->value,
             ])
             ->assertRedirect(route('users.index'));
 
         $this->assertDatabaseHas('users', [
             'id' => $medewerker->id,
-            'role' => UserRole::Beheerder->value,
+            'role' => UserRole::Manager->value,
         ]);
     }
 
@@ -95,53 +97,53 @@ class RolesTest extends TestCase
         $user = User::factory()->create();
 
         $this->artisan('user:make-admin', ['email' => $user->email])
-            ->expectsOutput("{$user->email} is nu beheerder.")
+            ->expectsOutput("{$user->email} is nu manager.")
             ->assertSuccessful();
 
         $this->assertDatabaseHas('users', [
             'id' => $user->id,
-            'role' => UserRole::Beheerder->value,
+            'role' => UserRole::Manager->value,
         ]);
     }
 
     public function test_user_create_admin_command_creates_account_with_entered_password(): void
     {
         $this->artisan('user:create-admin', [
-            'name' => 'Eerste Beheerder',
+            'name' => 'Eerste Manager',
             'email' => 'admin@example.com',
         ])
             ->expectsQuestion('Kies een wachtwoord', 'Password123!')
             ->expectsQuestion('Bevestig het wachtwoord', 'Password123!')
-            ->expectsOutput('Beheerder-account aangemaakt voor admin@example.com.')
+            ->expectsOutput('Manager-account aangemaakt voor admin@example.com.')
             ->assertSuccessful();
 
         $this->assertDatabaseHas('users', [
-            'name' => 'Eerste Beheerder',
+            'name' => 'Eerste Manager',
             'email' => 'admin@example.com',
-            'role' => UserRole::Beheerder->value,
+            'role' => UserRole::Manager->value,
         ]);
 
         $this->assertTrue(
-            \Illuminate\Support\Facades\Hash::check(
+            Hash::check(
                 'Password123!',
                 User::query()->where('email', 'admin@example.com')->firstOrFail()->password,
             ),
         );
     }
 
-    public function test_last_beheerder_cannot_be_downgraded(): void
+    public function test_last_manager_cannot_be_downgraded(): void
     {
-        $beheerder = User::factory()->create(['role' => UserRole::Beheerder]);
+        $manager = User::factory()->create(['role' => UserRole::Manager]);
 
-        $this->actingAs($beheerder)
-            ->patch(route('users.role.update', $beheerder), [
+        $this->actingAs($manager)
+            ->patch(route('users.role.update', $manager), [
                 'role' => UserRole::Magazijnmedewerker->value,
             ])
             ->assertSessionHasErrors('role');
 
         $this->assertDatabaseHas('users', [
-            'id' => $beheerder->id,
-            'role' => UserRole::Beheerder->value,
+            'id' => $manager->id,
+            'role' => UserRole::Manager->value,
         ]);
     }
 }

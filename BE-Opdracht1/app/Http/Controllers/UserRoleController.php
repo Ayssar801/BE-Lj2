@@ -11,7 +11,7 @@ use Illuminate\View\View;
 
 class UserRoleController extends Controller
 {
-    // Geeft alle gebruikers en beschikbare rollen door aan de beheerderspagina.
+    // Geeft alle gebruikers en beschikbare rollen door aan de managerpagina.
     public function index(): View
     {
         return view('users.index', [
@@ -20,7 +20,7 @@ class UserRoleController extends Controller
         ]);
     }
 
-    // Valideert en wijzigt een rol; de laatste beheerder kan niet worden gedegradeerd.
+    // Valideert en wijzigt een rol; de laatste manager kan niet worden gedegradeerd.
     public function update(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([
@@ -29,11 +29,11 @@ class UserRoleController extends Controller
 
         $newRole = UserRole::from($validated['role']);
 
-        if ($user->role === UserRole::Beheerder
-            && $newRole !== UserRole::Beheerder
-            && User::query()->where('role', UserRole::Beheerder->value)->count() <= 1) {
+        if ($user->role === UserRole::Manager
+            && $newRole !== UserRole::Manager
+            && User::query()->where('role', UserRole::Manager->value)->count() <= 1) {
             return back()->withErrors([
-                'role' => 'De laatste beheerder kan niet worden gedegradeerd.',
+                'role' => 'De laatste manager kan niet worden gedegradeerd.',
             ]);
         }
 

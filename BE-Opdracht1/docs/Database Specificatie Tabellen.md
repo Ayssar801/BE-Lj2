@@ -2,7 +2,7 @@
 
 Database: `be-laravel`
 
-De database bevat de zeven opdracht-tabellen. De primaire sleutels zijn auto-increment sleutels. De foreign keys zijn verplicht, behalve `Leveranciers.ContactId` in een bestaande installatie tijdens de migratie; het create-script maakt deze relatie verplicht. Een leverancier heeft maximaal één contactrecord.
+De database bevat de zeven opdracht-tabellen. De primaire sleutels zijn auto-increment sleutels. Foreign keys zijn verplicht, behalve `Leveranciers.ContactId`: de leverancier Hom Ken Food heeft geen adres/contactrecord. Een leverancier heeft maximaal één contactrecord.
 
 ## Tabellen
 
@@ -53,7 +53,7 @@ De database bevat de zeven opdracht-tabellen. De primaire sleutels zijn auto-inc
 | ContactPersoon | VARCHAR(100) | nee | |
 | LeverancierNummer | VARCHAR(20) | nee | uniek |
 | Mobiel | VARCHAR(20) | nee | |
-| ContactId | BIGINT UNSIGNED | nee | FK naar `Contacten.ContactId`, uniek |
+| ContactId | BIGINT UNSIGNED | ja | FK naar `Contacten.ContactId`, uniek; NULL wanneer geen adres bekend is |
 | IsActief | BIT | nee | standaard 1 |
 | Opmerking | VARCHAR(250) | ja | |
 | DatumAangemaakt | DATETIME(6) | nee | standaard huidige datum/tijd |
@@ -107,6 +107,12 @@ De combinatie `ProductId` + `AllergeenId` is uniek.
 - `Producten` N:M `Allergenen` via `ProductPerAllergenen`
 - `Producten` N:M `Leveranciers` via `ProductPerLeveranciers`
 - `Contacten` 1:1 `Leveranciers`
+
+## Allergenenoverzicht
+
+De pagina toont uitsluitend actieve producten, koppelingen en allergenen. De optionele filter selecteert op `AllergeenId`. Resultaten worden op productnaam en vervolgens allergeennaam gesorteerd en gepagineerd met maximaal vier regels per pagina. Op MySQL/MariaDB haalt de applicatie de resultaten via PDO met `jamin_overzicht_allergenen`; SQLite gebruikt dezelfde voorwaarden via de query builder.
+
+De leverancierdetailpagina kiest de meest recente actieve levering van een product. Adresgegevens worden met een LEFT JOIN geladen, zodat Hom Ken Food ook getoond wordt wanneer er geen gekoppeld contactrecord bestaat.
 
 ## Create-script
 
