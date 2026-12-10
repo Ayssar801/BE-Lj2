@@ -62,6 +62,15 @@ class AllergenenTest extends TestCase
             ->assertDontSee('Drop ninja');
     }
 
+    public function test_soja_filter_includes_drop_ninjas(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => UserRole::Manager]))
+            ->get(route('allergenen.index', ['allergeen' => 5]))
+            ->assertOk()
+            ->assertSeeInOrder(["Drop ninja's", 'Turtles', 'Zoute Rijen', 'Zoute Ruitjes'])
+            ->assertDontSee('Mintnopjes');
+    }
+
     public function test_product_supplier_details_include_contact_address(): void
     {
         $this->actingAs(User::factory()->create(['role' => UserRole::Manager]))

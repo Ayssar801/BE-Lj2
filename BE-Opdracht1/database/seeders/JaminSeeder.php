@@ -113,20 +113,20 @@ class JaminSeeder extends Seeder
             ['AllergeenId' => 5, 'Naam' => 'Soja', 'Omschrijving' => 'Dit product bevat soja', 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
         ]);
 
-        DB::table('product_per_allergenen')->insertOrIgnore([
-            ['ProductPerAllergeenId' => 1, 'ProductId' => 1, 'AllergeenId' => 2, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 2, 'ProductId' => 1, 'AllergeenId' => 1, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 3, 'ProductId' => 1, 'AllergeenId' => 3, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 4, 'ProductId' => 3, 'AllergeenId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 5, 'ProductId' => 6, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 6, 'ProductId' => 9, 'AllergeenId' => 2, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 7, 'ProductId' => 9, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 8, 'ProductId' => 10, 'AllergeenId' => 2, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 9, 'ProductId' => 12, 'AllergeenId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 10, 'ProductId' => 13, 'AllergeenId' => 1, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 11, 'ProductId' => 13, 'AllergeenId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 12, 'ProductId' => 13, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-            ['ProductPerAllergeenId' => 13, 'ProductId' => 14, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
-        ]);
+        DB::table('product_per_allergenen')->upsert([
+            ['ProductId' => 1, 'AllergeenId' => 2, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 1, 'AllergeenId' => 1, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 1, 'AllergeenId' => 3, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 3, 'AllergeenId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 6, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 9, 'AllergeenId' => 2, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 9, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 10, 'AllergeenId' => 2, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 12, 'AllergeenId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 13, 'AllergeenId' => 1, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 13, 'AllergeenId' => 4, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 13, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+            ['ProductId' => 14, 'AllergeenId' => 5, 'IsActief' => true, 'Opmerking' => null, 'DatumAangemaakt' => $datum, 'DatumGewijzigd' => null],
+        ], ['ProductId', 'AllergeenId'], ['IsActief', 'Opmerking']);
     }
 }
