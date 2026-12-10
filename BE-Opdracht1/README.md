@@ -11,17 +11,17 @@
 
 De applicatie heeft drie rollen:
 
-- **Beheerder**: kan gebruikers bekijken en hun rol wijzigen via **Gebruikers beheren**.
+- **Manager**: kan gebruikers bekijken en hun rol wijzigen via **Gebruikers beheren**. Managers hebben ook toegang tot **Overzicht Allergenen**.
 - **Magazijnmedewerker**: kan de magazijnpagina's bekijken.
 - **Klant**: kan inloggen op het dashboard, maar heeft geen toegang tot magazijnpagina's.
 
-Bij registratie kiest de gebruiker tussen `magazijnmedewerker` en `klant`. Een beheerder kan niet zelf via registratie worden gekozen. Maak de eerste beheerder aan vanuit de projectmap. Het commando vraagt interactief om een wachtwoord en bevestiging:
+Bij registratie kiest de gebruiker tussen `magazijnmedewerker` en `klant`. Een manager kan niet zelf via registratie worden gekozen. Maak de eerste manager aan vanuit de projectmap. Het commando vraagt interactief om een wachtwoord en bevestiging:
 
 ```bash
-php artisan user:create-admin "Naam Beheerder" beheerder@example.com
+php artisan user:create-admin "Naam Manager" manager@example.com
 ```
 
-Een beheerder kan de laatste beheerder niet degraderen. Toegang wordt server-side gecontroleerd. Klanten hebben alleen toegang tot het dashboard.
+Een manager kan de laatste manager niet degraderen. Toegang wordt server-side gecontroleerd. Klanten hebben alleen toegang tot het dashboard. Bestaande `beheerder`-rollen worden door de migratie automatisch omgezet naar `manager`.
 
 ## About Laravel
 

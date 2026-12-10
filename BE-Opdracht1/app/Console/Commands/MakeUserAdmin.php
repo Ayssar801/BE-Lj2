@@ -10,7 +10,7 @@ class MakeUserAdmin extends Command
 {
     protected $signature = 'user:make-admin {email : Het e-mailadres van de bestaande gebruiker}';
 
-    protected $description = 'Geef een bestaande gebruiker de rol beheerder';
+    protected $description = 'Geef een bestaande gebruiker de rol manager';
 
     public function handle(): int
     {
@@ -22,10 +22,10 @@ class MakeUserAdmin extends Command
             return self::FAILURE;
         }
 
-        $user->role = UserRole::Beheerder;
+        $user->role = UserRole::Manager;
         $user->save();
 
-        $this->info("{$user->email} is nu beheerder.");
+        $this->info("{$user->email} is nu manager.");
 
         return self::SUCCESS;
     }

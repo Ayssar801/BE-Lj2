@@ -31,9 +31,9 @@ class LeveranciersTest extends TestCase
             ->assertDontSee('page=2');
     }
 
-    public function test_beheerder_dashboard_link_opent_leveranciersbeheer(): void
+    public function test_manager_dashboard_link_opent_leveranciersbeheer(): void
     {
-        $this->actingAs(User::factory()->create(['role' => UserRole::Beheerder]))
+        $this->actingAs(User::factory()->create(['role' => UserRole::Manager]))
             ->get(route('dashboard'))
             ->assertOk()
             ->assertSee(route('leveranciers.index'))

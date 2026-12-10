@@ -16,7 +16,12 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
-                    @if (Auth::user()->hasAnyRole([\App\Enums\UserRole::Beheerder, \App\Enums\UserRole::Magazijnmedewerker]))
+                    @if (Auth::user()->hasAnyRole([\App\Enums\UserRole::Manager, \App\Enums\UserRole::Magazijnmedewerker]))
+                        @if (Auth::user()->hasRole(\App\Enums\UserRole::Manager))
+                            <x-nav-link :href="route('allergenen.index')" :active="request()->routeIs('allergenen.*')">
+                                Overzicht Allergenen
+                            </x-nav-link>
+                        @endif
                         <x-nav-link :href="route('magazijn.index')" :active="request()->routeIs('magazijn.index')">
                             Overzicht Magazijn Jamin
                         </x-nav-link>
@@ -25,11 +30,6 @@
                         </x-nav-link>
                         <x-nav-link :href="route('leveranciers.wijzigen.index')" :active="request()->routeIs('leveranciers.wijzigen.*', 'leveranciers.show', 'leveranciers.edit', 'leveranciers.update')">
                             Wijzigen Leveranciers
-                        </x-nav-link>
-                    @endif
-                    @if (Auth::user()->hasRole(\App\Enums\UserRole::Beheerder))
-                        <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
-                            Gebruikers beheren
                         </x-nav-link>
                     @endif
                 </div>
@@ -88,7 +88,12 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
 
-            @if (Auth::user()->hasAnyRole([\App\Enums\UserRole::Beheerder, \App\Enums\UserRole::Magazijnmedewerker]))
+            @if (Auth::user()->hasAnyRole([\App\Enums\UserRole::Manager, \App\Enums\UserRole::Magazijnmedewerker]))
+                @if (Auth::user()->hasRole(\App\Enums\UserRole::Manager))
+                    <x-responsive-nav-link :href="route('allergenen.index')" :active="request()->routeIs('allergenen.*')">
+                        Overzicht Allergenen
+                    </x-responsive-nav-link>
+                @endif
                 <x-responsive-nav-link :href="route('magazijn.index')" :active="request()->routeIs('magazijn.index')">
                     Overzicht Magazijn Jamin
                 </x-responsive-nav-link>
@@ -97,11 +102,6 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('leveranciers.wijzigen.index')" :active="request()->routeIs('leveranciers.wijzigen.*', 'leveranciers.show', 'leveranciers.edit', 'leveranciers.update')">
                     Wijzigen Leveranciers
-                </x-responsive-nav-link>
-            @endif
-            @if (Auth::user()->hasRole(\App\Enums\UserRole::Beheerder))
-                <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
-                    Gebruikers beheren
                 </x-responsive-nav-link>
             @endif
         </div>

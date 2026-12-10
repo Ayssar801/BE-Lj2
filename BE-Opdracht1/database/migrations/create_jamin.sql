@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS `leveranciers` (
     `ContactPersoon` VARCHAR(100) NOT NULL,
     `LeverancierNummer` VARCHAR(20) NOT NULL,
     `Mobiel` VARCHAR(20) NOT NULL,
-    `ContactId` BIGINT UNSIGNED NOT NULL,
+    `ContactId` BIGINT UNSIGNED NULL,
     `IsActief` BIT NOT NULL DEFAULT b'1',
     `Opmerking` VARCHAR(250) NULL DEFAULT NULL,
     `DatumAangemaakt` DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
@@ -151,7 +151,8 @@ VALUES
     (10, 'Winegums', '8719587327527', 0),
     (11, 'Drop Munten', '8719587322345', 1),
     (12, 'Kruis Drop', '8719587322265', 1),
-    (13, 'Zoute Ruitjes', '8719587323256', 1)
+    (13, 'Zoute Ruitjes', '8719587323256', 1),
+    (14, 'Drop ninja''s', '8719587323277', 1)
 ON DUPLICATE KEY UPDATE
     `Naam` = VALUES(`Naam`),
     `Barcode` = VALUES(`Barcode`),
@@ -189,7 +190,8 @@ VALUES
     (3, 'Haribo', 'Sven Stalman', 'L1029324748', '06-24383291', 3),
     (4, 'Basset', 'Joyce Stelterberg', 'L1023845773', '06-48293823', 4),
     (5, 'De Bron', 'Remco Veenstra', 'L1023857736', '06-34291234', 5),
-    (6, 'Quality Street', 'Johan Nooij', 'L1029234586', '06-23458456', 6)
+    (6, 'Quality Street', 'Johan Nooij', 'L1029234586', '06-23458456', 6),
+    (7, 'Hom Ken Food', 'Hom Ken', 'L1029234599', '06-23458477', NULL)
 ON DUPLICATE KEY UPDATE
     `Naam` = VALUES(`Naam`),
     `ContactPersoon` = VALUES(`ContactPersoon`),
@@ -230,7 +232,8 @@ VALUES
     (12, 4),
     (13, 1),
     (13, 4),
-    (13, 5)
+    (13, 5),
+    (14, 5)
 ON DUPLICATE KEY UPDATE
     `ProductId` = VALUES(`ProductId`);
 
@@ -253,7 +256,8 @@ VALUES
     (14, 5, 11, '2024-11-10', 47, '2024-11-17'),
     (15, 5, 11, '2024-11-19', 60, '2024-11-26'),
     (16, 5, 12, '2024-11-11', 45, NULL),
-    (17, 5, 13, '2024-11-12', 23, NULL)
+    (17, 5, 13, '2024-11-12', 23, NULL),
+    (18, 7, 14, '2024-11-14', 20, NULL)
 ON DUPLICATE KEY UPDATE
     `LeverancierId` = VALUES(`LeverancierId`),
     `ProductId` = VALUES(`ProductId`),
@@ -265,6 +269,7 @@ DROP PROCEDURE IF EXISTS `jamin_overzicht_leveranciers`;
 DROP PROCEDURE IF EXISTS `jamin_geleverde_producten`;
 DROP PROCEDURE IF EXISTS `jamin_voeg_levering_toe`;
 DROP PROCEDURE IF EXISTS `jamin_wijzig_leverancier`;
+DROP PROCEDURE IF EXISTS `jamin_overzicht_allergenen`;
 
 DELIMITER $$
 
@@ -399,6 +404,27 @@ BEGIN
 
     COMMIT;
     SELECT 1 AS Opgeslagen;
+END$$
+
+CREATE PROCEDURE `jamin_overzicht_allergenen`(
+    IN p_allergeen_id BIGINT UNSIGNED,
+    IN p_limiet INT UNSIGNED,
+    IN p_offset INT UNSIGNED
+)
+BEGIN
+    SELECT p.ProductId, p.Naam AS ProductNaam,
+           a.AllergeenId, a.Naam AS AllergeenNaam,
+           a.Omschrijving, m.AantalAanwezig
+    FROM producten p
+    JOIN product_per_allergenen pa ON pa.ProductId = p.ProductId
+    JOIN allergenen a ON a.AllergeenId = pa.AllergeenId
+    LEFT JOIN magazijnen m ON m.ProductId = p.ProductId AND m.IsActief = 1
+    WHERE p.IsActief = 1
+      AND pa.IsActief = 1
+      AND a.IsActief = 1
+      AND (p_allergeen_id IS NULL OR a.AllergeenId = p_allergeen_id)
+    ORDER BY p.Naam ASC, a.Naam ASC
+    LIMIT p_limiet OFFSET p_offset;
 END$$
 
 DELIMITER ;

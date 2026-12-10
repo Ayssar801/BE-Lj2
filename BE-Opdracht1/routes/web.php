@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AllergeenController;
 use App\Http\Controllers\LeverancierController;
 use App\Http\Controllers\MagazijnController;
 use App\Http\Controllers\ProfileController;
@@ -14,13 +15,21 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Magazijnpagina's zijn alleen toegankelijk voor ingelogde medewerkers en beheerders.
+Route::middleware(['auth', 'role:manager'])->group(function () {
+    Route::get('/overzicht-allergenen', [AllergeenController::class, 'index'])
+        ->name('allergenen.index');
+    Route::get('/overzicht-leverancier/{productId}', [AllergeenController::class, 'leverancier'])
+        ->whereNumber('productId')
+        ->name('allergenen.leverancier');
+});
+
+// Magazijnpagina's zijn alleen toegankelijk voor ingelogde medewerkers en managers.
 Route::get('/magazijn', [MagazijnController::class, 'index'])
-    ->middleware(['auth', 'role:beheerder,magazijnmedewerker'])
+    ->middleware(['auth', 'role:manager,magazijnmedewerker'])
     ->name('magazijn.index');
 
 // Leveranciers bekijken en nieuwe leveringen registreren.
-Route::middleware(['auth', 'role:beheerder,magazijnmedewerker'])->group(function () {
+Route::middleware(['auth', 'role:manager,magazijnmedewerker'])->group(function () {
     Route::get('/leveranciers', [LeverancierController::class, 'index'])
         ->name('leveranciers.index');
     Route::get('/leveranciers/wijzigen', [LeverancierController::class, 'wijzigenIndex'])
@@ -49,20 +58,20 @@ Route::middleware(['auth', 'role:beheerder,magazijnmedewerker'])->group(function
 
 // Extra productinformatie vanuit het magazijnoverzicht.
 Route::get('/leverantie/{productId}', [MagazijnController::class, 'leverantie'])
-    ->middleware(['auth', 'role:beheerder,magazijnmedewerker'])
+    ->middleware(['auth', 'role:manager,magazijnmedewerker'])
     ->name('leverantie.show');
 
 Route::get('/allergenen/{productId}', [MagazijnController::class, 'allergenen'])
-    ->middleware(['auth', 'role:beheerder,magazijnmedewerker'])
+    ->middleware(['auth', 'role:manager,magazijnmedewerker'])
     ->name('allergenen.show');
 
-// Alleen beheerders mogen gebruikersrollen beheren; profielroutes zijn voor iedere ingelogde gebruiker.
+// Alleen managers mogen gebruikersrollen beheren; profielroutes zijn voor iedere ingelogde gebruiker.
 Route::middleware('auth')->group(function () {
     Route::get('/users', [UserRoleController::class, 'index'])
-        ->middleware('role:beheerder')
+        ->middleware('role:manager')
         ->name('users.index');
     Route::patch('/users/{user}/role', [UserRoleController::class, 'update'])
-        ->middleware('role:beheerder')
+        ->middleware('role:manager')
         ->name('users.role.update');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
